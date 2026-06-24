@@ -1,0 +1,30 @@
+# config/tenants.yaml
+# Each entry defines one API consumer (team, service, or external partner).
+# In production: load from Vault or AWS Secrets Manager, not a flat file.
+
+- id: threat-hunter-agent
+  name: Threat Hunter Agent (internal)
+  api_key: "sk-gateway-dev-hunter-0001"   # replace with real secret in prod
+  rate_limit:
+    requests_per_minute: 120
+    tokens_per_minute: 200000
+  model_policy:
+    strategy: cost_optimized
+    preferred_model: claude-opus-4-6       # complex hunts
+    fallback_model: claude-haiku-4-5-20251001  # fast triage
+  allowed_models:
+    - claude-opus-4-6
+    - claude-sonnet-4-6
+    - claude-haiku-4-5-20251001
+
+- id: soc-analyst-ui
+  name: SOC Analyst Web UI
+  api_key: "sk-gateway-dev-soc-0002"
+  rate_limit:
+    requests_per_minute: 60
+    tokens_per_minute: 100000
+  model_policy:
+    strategy: fixed
+    preferred_model: claude-sonnet-4-6
+  allowed_models:
+    - claude-sonnet-4-6
